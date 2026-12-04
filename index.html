@@ -364,6 +364,42 @@ li {
     line-height: 1.55;
 }
 
+
+/* Reproduction instructions */
+#reproduce pre {
+    overflow-x: auto;
+    background: #172b24;
+    color: #edf5ef;
+    border-radius: 8px;
+    padding: 16px;
+    line-height: 1.55;
+    margin: 14px 0 20px;
+}
+#reproduce pre code {
+    color: inherit;
+    white-space: pre;
+}
+#reproduce li {
+    margin-bottom: 8px;
+    line-height: 1.55;
+}
+
+
+/* References */
+.reference-list {
+    padding-left: 24px;
+}
+.reference-list li {
+    margin: 0 0 18px;
+    padding-left: 6px;
+    line-height: 1.65;
+}
+.reference-list a {
+    color: #28705a;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
 </style>
 </head>
 
@@ -829,26 +865,59 @@ li {
 <section id="learning">
     <div class="eyebrow">REFLECTION</div>
     <h1>What I Learned</h1>
+    <p class="section-intro">Through this project, I gained practical experience in building an industrial anomaly-detection workflow and understanding how classification and anomaly detection can work together.</p>
 
-    <div class="content-card">
-        <p>
-            Describe what you learned about deep learning,
-            anomaly detection, image classification, and
-            building a practical inspection application.
-        </p>
-    </div>
+    <h3>Technical Knowledge</h3>
+    <ul>
+        <li><strong>Understanding anomaly detection:</strong> I learned how a model such as PatchCore can learn normal product appearance patterns and identify deviations without requiring examples of every defect type during training.</li>
+        <li><strong>Understanding feature memory banks:</strong> I learned that PatchCore stores representative normal feature patterns and compares test-image patch features with them to estimate anomalous regions.</li>
+        <li><strong>Image classification:</strong> I gained experience using ResNet-18 to recognize product categories and connect the predicted category to its corresponding anomaly-detection model.</li>
+        <li><strong>Model evaluation:</strong> I learned to interpret image-level and pixel-level metrics, including AUROC and F1-score, and to understand why image-level detection and pixel-level localization can have different results.</li>
+    </ul>
+
+    <h3>Programming and Implementation Skills</h3>
+    <ul>
+        <li>Practiced using Python and PyTorch to develop and run deep-learning models.</li>
+        <li>Used Anomalib to configure and evaluate PatchCore anomaly-detection models.</li>
+        <li>Integrated model outputs into a Streamlit application for image upload and inspection.</li>
+        <li>Learned to organize datasets, model checkpoints, and experiment results for a multi-category project.</li>
+        <li>Improved my ability to debug implementation issues and connect separate components into one workflow.</li>
+    </ul>
+
+    <h3>Challenges and Lessons</h3>
+    <ul>
+        <li><strong>Combining models:</strong> Connecting a category classifier with 15 category-specific PatchCore models required careful model selection and workflow design.</li>
+        <li><strong>Interpreting results:</strong> High image-level metrics do not necessarily mean that every defective pixel is localized accurately. The pixel-level F1-score helped me recognize this difference.</li>
+        <li><strong>Image quality and orientation:</strong> I learned that changes in blur, brightness, and rotation can affect inspection results and should be evaluated systematically.</li>
+        <li><strong>Responsible reporting:</strong> I learned to distinguish results measured on the dataset from claims about performance in real industrial environments.</li>
+    </ul>
+
+    <h3>Overall Reflection</h3>
+    <p>This project helped me understand the practical steps involved in an AI-based industrial inspection system, from dataset preparation and model training to evaluation and application development. It also showed me that a successful system requires more than high accuracy: it must provide useful localization, handle varied image conditions, and be tested carefully before real-world deployment.</p>
 </section>
 
 <!-- CONCLUSION -->
 <section id="conclusion">
-    <div class="eyebrow">SUMMARY</div>
+    <div class="eyebrow">FINAL SUMMARY</div>
     <h1>Conclusion</h1>
+    <p class="section-intro">This project developed an industrial anomaly-detection workflow that combines product-category classification with category-specific PatchCore models to inspect products from the 15 categories in the MVTec AD dataset.</p>
 
-    <div class="content-card">
-        <p>
-            Summarize the project, its achievements, limitations,
-            and possible future improvements.
-        </p>
+    <h3>Project Summary</h3>
+    <p>A ResNet-18 classifier was used to identify the product category from an input image. The predicted category was then used to select the corresponding PatchCore model. PatchCore compared image features with learned normal-product features and generated an anomaly score and localization map to support the inspection decision.</p>
+
+    <h3>Main Findings</h3>
+    <ul>
+        <li>The ResNet-18 classifier achieved 100% accuracy on the reported held-out test set of 1,728 images.</li>
+        <li>The reported PatchCore image-level metrics were strong, with an AUROC of 1.0000 and an F1-score of 0.9920.</li>
+        <li>Pixel-level AUROC was 0.9856, while pixel-level F1-score was 0.7274, showing that precise defect-region localization remains an area for improvement.</li>
+        <li>The training curves showed that classifier training and validation accuracy reached 100% early in the 12-epoch run, while both loss curves approached zero.</li>
+    </ul>
+
+    <h3>Future Work</h3>
+    <p>Future development should focus on testing with additional real-world images, evaluating robustness to rotation and lighting changes, improving anomaly-map thresholding and pixel-level localization, and measuring inference speed on the intended deployment hardware. These experiments would help determine how reliably the system can operate beyond the current dataset evaluation.</p>
+
+    <div class="dataset-note">
+        <strong>Final conclusion:</strong> The project demonstrates a promising two-stage approach to industrial visual inspection on the evaluated MVTec AD data. Further validation under realistic production conditions is necessary before making claims about factory-level deployment.
     </div>
 </section>
 
@@ -856,13 +925,63 @@ li {
 <section id="reproduce">
     <div class="eyebrow">IMPLEMENTATION</div>
     <h1>Reproduce</h1>
+    <p class="section-intro">This section summarizes the environment and project structure needed to set up the Industrial Anomaly Detection project. Use the actual script names and checkpoint paths from your local project folder when running the commands.</p>
 
-    <div class="content-card">
-        <p>
-            Add installation instructions, software requirements,
-            dataset setup, model training commands, and instructions
-            for running the Streamlit application.
-        </p>
+    <h3>Software Environment</h3>
+    <ul>
+        <li><strong>Operating system:</strong> Windows</li>
+        <li><strong>Python:</strong> 3.12.7</li>
+        <li><strong>Deep-learning framework:</strong> PyTorch (CPU environment)</li>
+        <li><strong>Anomaly-detection library:</strong> Anomalib 2.7.1</li>
+        <li><strong>Application framework:</strong> Streamlit 1.67.0</li>
+    </ul>
+
+    <h3>Project and Dataset Structure</h3>
+    <p>The project folder used during development was <code>C:\Users\Nguyen\PatchCore_Project</code>. The MVTec AD dataset was stored in <code>datasets\MVTecAD</code>, with the 15 product categories organized as separate category folders.</p>
+    <pre><code>PatchCore_Project/
+├── anomaly_env/
+├── datasets/
+│   └── MVTecAD/
+│       ├── bottle/
+│       ├── cable/
+│       ├── capsule/
+│       └── ... (remaining categories)
+├── results/
+│   └── Patchcore/
+│       └── MVTecAD/
+│           └── ... (category-specific model results)
+└── application and training scripts</code></pre>
+
+    <h3>Activate the Python Environment</h3>
+    <p>Open Command Prompt or PowerShell and move to the project directory. Then activate the existing virtual environment.</p>
+    <pre><code>cd C:\Users\Nguyen\PatchCore_Project
+.\anomaly_env\Scripts\activate</code></pre>
+
+    <h3>Check Installed Packages</h3>
+    <pre><code>python --version
+python -c "import torch, anomalib, streamlit; print('PyTorch:', torch.__version__); print('Anomalib:', anomalib.__version__); print('Streamlit:', streamlit.__version__)"</code></pre>
+    <p>If setting up a new environment, install package versions that are compatible with your Python version and the project's training and application code. The commands above check an existing environment; they do not install or recreate every dependency.</p>
+
+    <h3>Model Training and Checkpoints</h3>
+    <p>The project uses a ResNet-18 classifier for product-category prediction and separate PatchCore models for the 15 categories. PatchCore checkpoints were saved under the following results directory:</p>
+    <pre><code>results\Patchcore\MVTecAD\&lt;category&gt;\...\weights\lightning\model.ckpt</code></pre>
+    <p>To reproduce training, run the classifier-training and PatchCore-training scripts from your project folder using the same dataset split, configuration, and parameters. The exact script filenames and command-line arguments should be taken from the scripts in your repository.</p>
+
+    <h3>Run the Streamlit Application</h3>
+    <p>After activating the environment and confirming that the required model checkpoints are available, start the Streamlit application using its actual entry-point filename:</p>
+    <pre><code>streamlit run &lt;your_streamlit_app_file&gt;.py</code></pre>
+    <p>For example, if the main application file is named <code>app.py</code>, use <code>streamlit run app.py</code>. Streamlit will print a local URL in the terminal; open that URL in your browser.</p>
+
+    <h3>Reproducibility Notes</h3>
+    <ul>
+        <li>Keep the MVTec AD category folder names and dataset organization consistent with the configuration expected by the scripts.</li>
+        <li>Use the matching ResNet-18 weights and category-specific PatchCore checkpoints.</li>
+        <li>Record the package versions, model configuration, dataset split, and any threshold values used for evaluation.</li>
+        <li>Training results may vary if the software environment, random seed, dataset split, or model settings change.</li>
+    </ul>
+
+    <div class="dataset-note">
+        <strong>Before publishing:</strong> Replace the generic training-script and Streamlit entry-point placeholders with the exact filenames and commands from your project. Do not publish passwords, private paths containing personal information, or large model checkpoints unless your repository is intended to host them.
     </div>
 </section>
 
@@ -870,13 +989,52 @@ li {
 <section id="references">
     <div class="eyebrow">SOURCES</div>
     <h1>References</h1>
+    <p class="section-intro">The following papers and official documentation provide the background and technical references for the dataset, anomaly-detection method, classifier architecture, and software tools used in this project.</p>
 
-    <div class="content-card">
-        <ol>
-            <li>MVTec AD dataset research paper.</li>
-            <li>PatchCore: Towards Total Recall in Industrial Anomaly Detection.</li>
-            <li>Anomalib documentation.</li>
-        </ol>
+    <ol class="reference-list">
+        <li>
+            <strong>Bergmann, P., Fauser, M., Sattlegger, D., &amp; Steger, C. (2019).</strong>
+            <em>MVTec AD — A Comprehensive Real-World Dataset for Unsupervised Anomaly Detection.</em>
+            Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2019.
+            <a href="https://openaccess.thecvf.com/content_CVPR_2019/html/Bergmann_MVTec_AD_--_A_Comprehensive_Real-World_Dataset_for_Unsupervised_Anomaly_CVPR_2019_paper.html" target="_blank" rel="noopener noreferrer">Paper page</a>.
+        </li>
+        <li>
+            <strong>Roth, K., Pemula, L., Zepeda, J., Schölkopf, B., Brox, T., &amp; Gehler, P. (2022).</strong>
+            <em>Towards Total Recall in Industrial Anomaly Detection.</em>
+            Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), pp. 14318–14328.
+            <a href="https://openaccess.thecvf.com/content/CVPR2022/html/Roth_Towards_Total_Recall_in_Industrial_Anomaly_Detection_CVPR_2022_paper.html" target="_blank" rel="noopener noreferrer">Paper page</a>.
+        </li>
+        <li>
+            <strong>He, K., Zhang, X., Ren, S., &amp; Sun, J. (2016).</strong>
+            <em>Deep Residual Learning for Image Recognition.</em>
+            Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR), pp. 770–778.
+            <a href="https://arxiv.org/abs/1512.03385" target="_blank" rel="noopener noreferrer">Paper</a>.
+        </li>
+        <li>
+            <strong>PyTorch Contributors.</strong>
+            <em>PyTorch Documentation.</em>
+            <a href="https://pytorch.org/docs/stable/index.html" target="_blank" rel="noopener noreferrer">Official documentation</a>.
+        </li>
+        <li>
+            <strong>OpenVINO / Anomalib Contributors.</strong>
+            <em>Anomalib 2.7.1.</em>
+            Python package release and project documentation.
+            <a href="https://pypi.org/project/anomalib/2.7.1/" target="_blank" rel="noopener noreferrer">Anomalib 2.7.1 on PyPI</a>.
+        </li>
+        <li>
+            <strong>Streamlit, Inc.</strong>
+            <em>Streamlit Documentation.</em>
+            <a href="https://docs.streamlit.io/" target="_blank" rel="noopener noreferrer">Official documentation</a>.
+        </li>
+        <li>
+            <strong>Torchvision Contributors.</strong>
+            <em>ResNet-18 Model Documentation.</em>
+            <a href="https://pytorch.org/vision/stable/models/generated/torchvision.models.resnet18.html" target="_blank" rel="noopener noreferrer">Torchvision model documentation</a>.
+        </li>
+    </ol>
+
+    <div class="dataset-note">
+        <strong>Reference note:</strong> The MVTec AD paper describes the dataset, while Roth et al. introduce PatchCore. The remaining links document the software and model components used to implement the project. Add any additional sources, tutorials, or code repositories that you directly used during development.
     </div>
 </section>
 
