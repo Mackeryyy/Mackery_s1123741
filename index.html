@@ -782,14 +782,46 @@ li {
 
 <!-- DISCUSSION -->
 <section id="discussion">
-    <div class="eyebrow">ANALYSIS</div>
+    <div class="eyebrow">INTERPRETATION</div>
     <h1>Discussion</h1>
+    <p class="section-intro">The results indicate strong performance on the evaluated MVTec AD data. The classifier learning curves and PatchCore metrics also reveal important points to consider when interpreting the system's performance.</p>
 
-    <div class="content-card">
-        <p>
-            Discuss the strengths and limitations of the proposed
-            system based on your actual experimental results.
-        </p>
+    <h3>Interpretation of Classifier Results</h3>
+    <p>The ResNet-18 training curve shows that training accuracy increased from approximately 93% in the first epoch to 100% by the second epoch. Validation accuracy remained at 100% throughout the 12 epochs. The training and validation losses also decreased rapidly and approached zero.</p>
+    <p>These curves suggest that the classifier learned to distinguish the 15 product categories effectively on the evaluated data. However, validation performance should be interpreted in the context of the dataset split. Additional testing with images from different cameras, lighting conditions, backgrounds, and product orientations would help assess generalization.</p>
+
+    <h3>Interpretation of PatchCore Results</h3>
+    <p>The reported image-level AUROC of 1.0000 and image F1-score of 0.9920 indicate strong separation between normal and anomalous test images in the evaluated set. The pixel-level AUROC of 0.9856 also indicates that anomaly scores generally distinguish defective pixels from normal pixels well.</p>
+    <p>The pixel-level F1-score of 0.7274 is lower than the other reported metrics. This suggests that, although the anomaly maps can identify suspicious areas, the predicted defect regions may not align perfectly with the ground-truth masks. The threshold used to convert an anomaly map into a binary defect mask can affect pixel-level precision and recall.</p>
+
+    <h3>Strengths</h3>
+    <ul>
+        <li><strong>Two-stage design:</strong> ResNet-18 identifies the product category, and the corresponding PatchCore model performs anomaly detection for that category.</li>
+        <li><strong>Normal-only anomaly learning:</strong> PatchCore learns normal appearance patterns, which is useful when examples of every possible defect are not available for training.</li>
+        <li><strong>Localization output:</strong> Anomaly maps provide visual information about where unusual patterns may occur, rather than only returning an image-level decision.</li>
+        <li><strong>Multiple product types:</strong> The system is organized to inspect all 15 categories in the MVTec AD dataset.</li>
+    </ul>
+
+    <h3>Limitations and Considerations</h3>
+    <ul>
+        <li><strong>Dataset generalization:</strong> High performance on MVTec AD does not automatically demonstrate equivalent performance on real factory production lines.</li>
+        <li><strong>Category prediction:</strong> An incorrect category prediction may cause the application to select the wrong category-specific PatchCore model.</li>
+        <li><strong>Pixel-level localization:</strong> The pixel F1-score indicates that predicted defect boundaries and regions can still be improved.</li>
+        <li><strong>Image conditions:</strong> Blur, lighting changes, background differences, and rotation may affect feature extraction and inspection results.</li>
+        <li><strong>Computational resources:</strong> Inference speed and practical deployment performance should be measured on the target hardware.</li>
+    </ul>
+
+    <h3>Possible Improvements</h3>
+    <ul>
+        <li>Evaluate the system on additional images captured under different real-world conditions.</li>
+        <li>Test rotation and lighting changes systematically and report results for each condition.</li>
+        <li>Investigate anomaly-map threshold selection to improve pixel-level precision and recall.</li>
+        <li>Review category-classification errors and add representative training examples where appropriate.</li>
+        <li>Measure inference time and memory usage to assess suitability for practical inspection.</li>
+    </ul>
+
+    <div class="dataset-note">
+        <strong>Discussion takeaway:</strong> The current experiments show promising results on the evaluated dataset, especially for image-level anomaly detection. Further testing is needed to establish robustness and reliability under real-world inspection conditions.
     </div>
 </section>
 
