@@ -241,13 +241,4 @@ Example inspection reports are available in:
 - Optimize inference speed for real-time industrial inspection.
 - Expand the system for practical manufacturing environments.
 
-## 13. Author
-
-**Name:** Mackery  
-**Student ID:** 1123741
-
-**Project:** Industrial Anomaly Detection Using PatchCore
-
----
-
 *This project was developed for academic and educational purposes.*
