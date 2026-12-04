@@ -216,6 +216,126 @@ li {
     font-weight: 600;
 }
 
+
+/* Results metrics and figure placeholders */
+.result-highlight {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    background: #f1f6f2;
+    border: 1px solid #d8e6dc;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 18px 0;
+}
+.result-number {
+    color: #245b49;
+    font-size: 2.5rem;
+    line-height: 1;
+    font-weight: 800;
+    white-space: nowrap;
+}
+.result-highlight h4 {
+    margin: 0 0 6px;
+    color: #245b49;
+}
+.result-highlight p, .result-caution {
+    margin: 0;
+    line-height: 1.6;
+}
+.result-caution {
+    color: #5e6c64;
+    font-size: 0.92rem;
+    margin: 10px 0 22px;
+}
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 18px 0 24px;
+}
+.metric-card {
+    background: #fff;
+    border: 1px solid #dce7df;
+    border-radius: 9px;
+    padding: 18px;
+}
+.metric-label, .metric-description {
+    display: block;
+}
+.metric-label {
+    color: #52645a;
+    font-size: 0.9rem;
+}
+.metric-card strong {
+    display: block;
+    color: #245b49;
+    font-size: 1.8rem;
+    margin: 8px 0;
+}
+.metric-description {
+    color: #718078;
+    font-size: 0.82rem;
+}
+.metric-bars {
+    display: grid;
+    gap: 14px;
+    margin: 20px 0;
+}
+.metric-bar-row {
+    display: grid;
+    grid-template-columns: 130px minmax(70px, 1fr) 66px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+}
+.metric-track {
+    height: 12px;
+    background: #e8eee9;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.metric-fill {
+    height: 100%;
+    background: #39765e;
+    border-radius: 20px;
+}
+.metric-bar-row strong {
+    text-align: right;
+    color: #245b49;
+    font-variant-numeric: tabular-nums;
+}
+.figure-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin: 18px 0;
+}
+.figure-placeholder {
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 18px;
+    background: #f7f9f7;
+    border: 1px dashed #9bb5a4;
+    border-radius: 9px;
+}
+.figure-placeholder strong {
+    color: #245b49;
+}
+.figure-placeholder p {
+    color: #6c7a71;
+    font-size: 0.88rem;
+    margin: 8px 0 0;
+}
+@media (max-width: 560px) {
+    .result-highlight { align-items: flex-start; flex-direction: column; }
+    .metric-bar-row { grid-template-columns: 105px minmax(45px, 1fr) 58px; gap: 8px; font-size: 0.8rem; }
+}
+
 </style>
 </head>
 
@@ -528,16 +648,93 @@ li {
 <!-- RESULTS -->
 <section id="results">
     <div class="eyebrow">EXPERIMENTS</div>
-    <h1>Results & Figures</h1>
+    <h1>Results &amp; Figures</h1>
 
-    <div class="content-card">
-        <p>
-            Add your actual experimental results here, including
-            classification performance, evaluation metrics,
-            anomaly maps, and example inspection images.
-        </p>
+    <p class="section-intro">This section presents the reported classifier test result and PatchCore anomaly-detection metrics, followed by an interpretation of the anomaly visualizations.</p>
 
-        <p><i>Figures and tables will be added after final evaluation.</i></p>
+    <h3>Product Classification: ResNet-18</h3>
+    <div class="result-highlight">
+        <div class="result-number">100%</div>
+        <div>
+            <h4>Reported test accuracy</h4>
+            <p>The ResNet-18 classifier achieved 100% accuracy on the reported held-out MVTec AD test set of 1,728 images across the 15 product categories.</p>
+        </div>
+    </div>
+    <p class="result-caution">This result describes the evaluated dataset split. It does not guarantee the same accuracy on new products, different cameras, or real factory environments.</p>
+
+    <h3>PatchCore: Anomaly Detection Metrics</h3>
+    <p>The following values are from the previously reported PatchCore evaluation run.</p>
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <span class="metric-label">Image AUROC</span>
+            <strong>1.0000</strong>
+            <span class="metric-description">Image-level anomaly ranking</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Image F1-score</span>
+            <strong>0.9920</strong>
+            <span class="metric-description">Image-level classification balance</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Pixel AUROC</span>
+            <strong>0.9856</strong>
+            <span class="metric-description">Pixel-level anomaly ranking</span>
+        </div>
+        <div class="metric-card">
+            <span class="metric-label">Pixel F1-score</span>
+            <strong>0.7274</strong>
+            <span class="metric-description">Pixel-level mask overlap quality</span>
+        </div>
+    </div>
+
+    <h3>Metric Comparison</h3>
+    <div class="metric-bars">
+        <div class="metric-bar-row">
+            <span>Image AUROC</span>
+            <div class="metric-track"><div class="metric-fill" style="width:100%"></div></div>
+            <strong>1.0000</strong>
+        </div>
+        <div class="metric-bar-row">
+            <span>Image F1-score</span>
+            <div class="metric-track"><div class="metric-fill" style="width:99.2%"></div></div>
+            <strong>0.9920</strong>
+        </div>
+        <div class="metric-bar-row">
+            <span>Pixel AUROC</span>
+            <div class="metric-track"><div class="metric-fill" style="width:98.56%"></div></div>
+            <strong>0.9856</strong>
+        </div>
+        <div class="metric-bar-row">
+            <span>Pixel F1-score</span>
+            <div class="metric-track"><div class="metric-fill" style="width:72.74%"></div></div>
+            <strong>0.7274</strong>
+        </div>
+    </div>
+    <p class="result-caution">The chart shows the reported metric values on a 0–1 scale. Image-level and pixel-level metrics measure different tasks, so they should be interpreted separately.</p>
+
+    <h3>Anomaly Localization Examples</h3>
+    <div class="figure-grid">
+        <div class="figure-placeholder">
+            <strong>Figure: Original Test Image</strong>
+            <p>Insert a representative input image from the test set.</p>
+        </div>
+        <div class="figure-placeholder">
+            <strong>Figure: Ground-Truth Mask</strong>
+            <p>Insert the corresponding ground-truth defect mask.</p>
+        </div>
+        <div class="figure-placeholder">
+            <strong>Figure: Anomaly Heatmap</strong>
+            <p>Insert the PatchCore anomaly heatmap for the same image.</p>
+        </div>
+        <div class="figure-placeholder">
+            <strong>Figure: Predicted Defect Mask</strong>
+            <p>Insert the predicted mask or thresholded anomaly region.</p>
+        </div>
+    </div>
+    <p>The previously reviewed examples showed that the anomaly heatmaps often highlighted the defective regions. However, some predicted regions extended into normal areas, which is consistent with the lower pixel-level F1-score compared with the image-level metrics.</p>
+
+    <div class="dataset-note">
+        <strong>Figure preparation:</strong> Use the original image, ground-truth mask, anomaly heatmap, and predicted defect mask from the same test sample. Replace each placeholder above with the corresponding image before submitting the final report. No experimental images have been fabricated or inserted here.
     </div>
 </section>
 
