@@ -1,1 +1,406 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industrial Anomaly Detection | Final Project</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f7f2;
+    color: #193128;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 270px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    background: #102e26;
+    color: white;
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.sidebar p {
+    color: #b9d0c5;
+    font-size: 14px;
+}
+
+.sidebar .menu-title {
+    margin-top: 45px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: #b9d0c5;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    margin-bottom: 5px;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #345448;
+}
+
+/* Main content */
+main {
+    margin-left: 270px;
+    padding: 65px 8%;
+}
+
+section {
+    min-height: 70vh;
+    padding: 30px 0 70px;
+    border-bottom: 1px solid #ddd;
+    scroll-margin-top: 30px;
+}
+
+.eyebrow {
+    color: #28705a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    margin-top: 35px;
+}
+
+h2 {
+    color: #245b49;
+    margin-top: 25px;
+}
+
+.subtitle {
+    font-size: 21px;
+    color: #66746d;
+    line-height: 1.7;
+    max-width: 850px;
+}
+
+.content-card {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.notice {
+    background: #e8f0e5;
+    border-left: 5px solid #28705a;
+    padding: 20px;
+    margin-top: 35px;
+    border-radius: 5px;
+}
+
+li {
+    margin-bottom: 10px;
+}
+
+@media (max-width: 750px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    main {
+        margin-left: 0;
+        padding: 30px 6%;
+    }
+
+    .sidebar .menu-title {
+        margin-top: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <h2>Industrial AI</h2>
+    <p>Pattern Recognition · Final Project</p>
+
+    <div class="menu-title">PROJECT REPORT</div>
+
+    <a href="#overview" class="active">Overview</a>
+    <a href="#questions">Research Questions</a>
+    <a href="#dataset">Dataset</a>
+    <a href="#methodology">Methodology</a>
+    <a href="#results">Results & Figures</a>
+    <a href="#discussion">Discussion</a>
+    <a href="#learning">What I Learned</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#reproduce">Reproduce</a>
+    <a href="#references">References</a>
+
+    <br><br>
+    <hr>
+    <p><b>Individual Project</b></p>
+    <p>Industrial Anomaly Detection</p>
+</aside>
+
+<main>
+
+<!-- OVERVIEW -->
+<section id="overview">
+    <div class="eyebrow">PATTERN RECOGNITION / FINAL PROJECT</div>
+
+    <h1>Industrial Anomaly Detection
+        <span style="color:#28705a">with PatchCore</span>
+    </h1>
+
+    <p class="subtitle">
+        An automated visual inspection system for identifying
+        defective industrial products using deep learning and
+        the MVTec Anomaly Detection dataset.
+    </p>
+
+    <p>
+        <b>Student:</b> [Your Name]
+        &nbsp;&nbsp;
+        <b>Student ID:</b> [Your ID]
+        &nbsp;&nbsp;
+        <b>Tools:</b> Python · PyTorch · Anomalib · Streamlit
+    </p>
+
+    <div class="notice">
+        <b>About this project</b>
+        <p>
+            This project develops an automated industrial inspection
+            system that recognizes product categories, detects anomalies,
+            and highlights potentially defective regions.
+        </p>
+    </div>
+
+    <div class="content-card">
+        <h2>1.1 Background</h2>
+        <p>
+            Quality inspection is an essential process in industrial
+            manufacturing. Traditional manual inspection can be
+            time-consuming and may produce inconsistent results.
+            Artificial intelligence and computer vision offer a
+            promising approach to automated visual inspection.
+        </p>
+
+        <h2>1.2 Problem Statement</h2>
+        <p>
+            Industrial product defects vary in size, shape, appearance,
+            and location. Some defects are difficult to identify
+            through manual inspection. An automated system is needed
+            to identify abnormal products and localize defective regions.
+        </p>
+
+        <h2>1.3 Project Objectives</h2>
+        <ol>
+            <li>Develop an anomaly detection system using PatchCore.</li>
+            <li>Use the MVTec AD dataset with 15 product categories.</li>
+            <li>Recognize product categories using an image classifier.</li>
+            <li>Identify abnormal regions using anomaly maps.</li>
+            <li>Build an inspection interface using Streamlit.</li>
+            <li>Evaluate the system through experimental results.</li>
+        </ol>
+
+        <h2>1.4 Proposed System</h2>
+        <p>
+            The system combines an image classifier with category-specific
+            PatchCore models. An uploaded image is classified first.
+            The corresponding PatchCore model then calculates an anomaly
+            score and generates an anomaly map. The final result indicates
+            whether the product is GOOD or DEFECTIVE.
+        </p>
+
+        <h2>1.5 Project Scope</h2>
+        <p>
+            This project focuses on image-based anomaly detection using
+            the MVTec AD dataset. It covers 15 product categories,
+            product recognition, anomaly detection, and defect localization.
+            Image quality and product orientation are also considered
+            as practical inspection challenges.
+        </p>
+    </div>
+</section>
+
+<!-- RESEARCH QUESTIONS -->
+<section id="questions">
+    <div class="eyebrow">02 / RESEARCH QUESTIONS</div>
+    <h1>Research Questions</h1>
+    <div class="content-card">
+        <ol>
+            <li>How effectively can PatchCore detect industrial product defects?</li>
+            <li>Can an image classifier correctly recognize 15 product categories?</li>
+            <li>How accurately can anomaly maps localize defective regions?</li>
+            <li>How do image quality and product orientation affect inspection?</li>
+        </ol>
+    </div>
+</section>
+
+<!-- DATASET -->
+<section id="dataset">
+    <div class="eyebrow">03 / DATA</div>
+    <h1>Dataset</h1>
+    <div class="content-card">
+        <p>
+            This project uses the MVTec Anomaly Detection (MVTec AD)
+            dataset, which contains normal and defective industrial
+            product images.
+        </p>
+        <p><b>Number of categories:</b> 15</p>
+        <p><b>Dataset:</b> MVTec AD</p>
+        <p>Dataset categories include bottle, cable, capsule, carpet,
+        grid, hazelnut, leather, metal_nut, pill, screw, tile,
+        toothbrush, transistor, wood, and zipper.</p>
+    </div>
+</section>
+
+<!-- METHODOLOGY -->
+<section id="methodology">
+    <div class="eyebrow">04 / METHOD</div>
+    <h1>Methodology</h1>
+    <div class="content-card">
+        <h2>System Workflow</h2>
+        <ol>
+            <li>Upload an industrial product image.</li>
+            <li>Check the input image quality.</li>
+            <li>Predict the product category.</li>
+            <li>Load the corresponding PatchCore model.</li>
+            <li>Calculate the anomaly score and anomaly map.</li>
+            <li>Display the GOOD or DEFECTIVE inspection result.</li>
+        </ol>
+        <p><b>Models:</b> ResNet-18 classifier and PatchCore.</p>
+    </div>
+</section>
+
+<!-- RESULTS -->
+<section id="results">
+    <div class="eyebrow">05 / EXPERIMENTS</div>
+    <h1>Results & Figures</h1>
+    <div class="content-card">
+        <p>
+            Add your actual experimental results here, including
+            classification performance, evaluation metrics,
+            anomaly maps, and example inspection images.
+        </p>
+        <p><i>Figures and tables will be added after final evaluation.</i></p>
+    </div>
+</section>
+
+<!-- DISCUSSION -->
+<section id="discussion">
+    <div class="eyebrow">06 / ANALYSIS</div>
+    <h1>Discussion</h1>
+    <div class="content-card">
+        <p>
+            Discuss the strengths and limitations of the proposed
+            system based on your actual experimental results.
+        </p>
+    </div>
+</section>
+
+<!-- LEARNING -->
+<section id="learning">
+    <div class="eyebrow">07 / REFLECTION</div>
+    <h1>What I Learned</h1>
+    <div class="content-card">
+        <p>
+            Describe what you learned about deep learning,
+            anomaly detection, image classification, and
+            building a practical inspection application.
+        </p>
+    </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion">
+    <div class="eyebrow">08 / SUMMARY</div>
+    <h1>Conclusion</h1>
+    <div class="content-card">
+        <p>
+            Summarize the project, its achievements, limitations,
+            and possible future improvements.
+        </p>
+    </div>
+</section>
+
+<!-- REPRODUCE -->
+<section id="reproduce">
+    <div class="eyebrow">09 / IMPLEMENTATION</div>
+    <h1>Reproduce</h1>
+    <div class="content-card">
+        <p>
+            Add installation instructions, software requirements,
+            dataset setup, model training commands, and instructions
+            for running the Streamlit application.
+        </p>
+    </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+    <div class="eyebrow">10 / SOURCES</div>
+    <h1>References</h1>
+    <div class="content-card">
+        <ol>
+            <li>MVTec AD dataset research paper.</li>
+            <li>PatchCore: Towards Total Recall in Industrial Anomaly Detection.</li>
+            <li>Anomalib documentation.</li>
+        </ol>
+    </div>
+</section>
+
+</main>
+
+<script>
+const links = document.querySelectorAll(".sidebar a");
+const sections = document.querySelectorAll("main section");
+
+function updateActiveLink() {
+    let current = "overview";
+
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 150) {
+            current = section.id;
+        }
+    });
+
+    links.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.getAttribute("href") === "#" + current
+        );
+    });
+}
+
+window.addEventListener("scroll", updateActiveLink);
+</script>
+
+</body>
+</html>
+
