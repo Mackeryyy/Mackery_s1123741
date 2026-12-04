@@ -123,6 +123,31 @@ li {
     margin-bottom: 10px;
 }
 
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.category-item {
+    background: #f1f5f1;
+    border: 1px solid #dce7df;
+    border-radius: 7px;
+    padding: 14px;
+    font-weight: bold;
+    color: #245b49;
+    text-align: center;
+}
+
+.dataset-note {
+    border-left: 4px solid #28705a;
+    padding: 12px 16px;
+    background: #f5f8f4;
+    margin-top: 18px;
+}
+
 @media (max-width: 750px) {
     .sidebar {
         width: 100%;
@@ -139,6 +164,58 @@ li {
         margin-top: 20px;
     }
 }
+
+/* Methodology workflow and model cards */
+.workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 20px 0 28px;
+}
+.workflow-card, .method-card {
+    background: #ffffff;
+    border: 1px solid #dce7df;
+    border-radius: 9px;
+    padding: 18px;
+}
+.workflow-step {
+    display: inline-block;
+    color: #28705a;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+.workflow-card h4, .method-card h4 {
+    color: #245b49;
+    margin: 4px 0 8px;
+}
+.workflow-card p, .method-card p {
+    margin: 0;
+    line-height: 1.6;
+}
+.method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+    margin: 18px 0 26px;
+}
+.tool-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 14px 0 20px;
+}
+.tool-tags span {
+    background: #e8f0eb;
+    color: #245b49;
+    border: 1px solid #d5e2d9;
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
 </style>
 </head>
 
@@ -304,42 +381,147 @@ li {
     <div class="eyebrow">DATA</div>
     <h1>Dataset</h1>
 
+    <p class="subtitle">
+        The project uses the MVTec Anomaly Detection (MVTec AD) dataset
+        to develop and evaluate image-based industrial anomaly detection.
+    </p>
+
     <div class="content-card">
+        <h2>About MVTec AD</h2>
         <p>
-            This project uses the MVTec Anomaly Detection (MVTec AD)
-            dataset, which contains normal and defective industrial
-            product images.
+            MVTec AD is an industrial anomaly detection dataset containing
+            images of different object and texture categories. It provides
+            normal images for learning typical appearance patterns, along
+            with test images that include both normal and anomalous samples.
+            Defect annotations are also provided to support localization
+            evaluation.
         </p>
 
-        <p><b>Number of categories:</b> 15</p>
-        <p><b>Dataset:</b> MVTec AD</p>
+        <div class="dataset-note">
+            <b>Dataset used in this project</b>
+            <p>
+                15 categories · Normal training images · Normal and
+                anomalous test images
+            </p>
+        </div>
 
+        <h2>Product Categories</h2>
         <p>
-            Dataset categories include bottle, cable, capsule, carpet,
-            grid, hazelnut, leather, metal_nut, pill, screw, tile,
-            toothbrush, transistor, wood, and zipper.
+            The dataset contains the following 15 categories:
         </p>
+
+        <div class="category-grid">
+            <div class="category-item">Bottle</div>
+            <div class="category-item">Cable</div>
+            <div class="category-item">Capsule</div>
+            <div class="category-item">Carpet</div>
+            <div class="category-item">Grid</div>
+            <div class="category-item">Hazelnut</div>
+            <div class="category-item">Leather</div>
+            <div class="category-item">Metal Nut</div>
+            <div class="category-item">Pill</div>
+            <div class="category-item">Screw</div>
+            <div class="category-item">Tile</div>
+            <div class="category-item">Toothbrush</div>
+            <div class="category-item">Transistor</div>
+            <div class="category-item">Wood</div>
+            <div class="category-item">Zipper</div>
+        </div>
+
+        <h2>Dataset Organization</h2>
+        <p>
+            The dataset is organized by category. For each category,
+            the training set contains normal (good) images. The test
+            set contains normal images and images with different defect
+            types. Pixel-level ground-truth masks are available for
+            anomalous test images.
+        </p>
+
+        <h2>How the Dataset Is Used</h2>
+        <ul>
+            <li>
+                <b>PatchCore:</b> Learns the normal appearance of each
+                product category and detects deviations at test time.
+            </li>
+            <li>
+                <b>Category classifier:</b> Uses normal training images
+                to recognize which of the 15 product categories is shown.
+            </li>
+            <li>
+                <b>Evaluation:</b> Test images and available defect masks
+                support evaluation of anomaly detection and localization.
+            </li>
+        </ul>
     </div>
 </section>
 
 <!-- METHODOLOGY -->
 <section id="methodology">
-    <div class="eyebrow">METHOD</div>
-    <h1>Methodology</h1>
+    <h2>Methodology</h2>
+    <p class="section-intro">The system combines a product-category classifier with category-specific anomaly detection models. The classifier identifies the product type, while PatchCore checks whether the product looks normal or contains an unusual region.</p>
 
-    <div class="content-card">
-        <h2>System Workflow</h2>
+    <h3>System Workflow</h3>
+    <div class="workflow-grid">
+        <div class="workflow-card">
+            <span class="workflow-step">01</span>
+            <h4>Upload Image</h4>
+            <p>The user uploads an image of an industrial product for inspection.</p>
+        </div>
+        <div class="workflow-card">
+            <span class="workflow-step">02</span>
+            <h4>Image Quality Check</h4>
+            <p>The application checks image quality. It can warn about issues such as blur or insufficient brightness, while severely unsuitable images may be rejected.</p>
+        </div>
+        <div class="workflow-card">
+            <span class="workflow-step">03</span>
+            <h4>Product Classification</h4>
+            <p>A ResNet-18 model predicts which of the 15 MVTec AD product categories is shown.</p>
+        </div>
+        <div class="workflow-card">
+            <span class="workflow-step">04</span>
+            <h4>Category-Specific Detection</h4>
+            <p>The predicted category selects its corresponding PatchCore model, which compares image features with learned normal-product features.</p>
+        </div>
+        <div class="workflow-card">
+            <span class="workflow-step">05</span>
+            <h4>Inspection Output</h4>
+            <p>The application presents an anomaly score and anomaly map to indicate whether the image appears defective and where unusual regions are located.</p>
+        </div>
+    </div>
 
-        <ol>
-            <li>Upload an industrial product image.</li>
-            <li>Check the input image quality.</li>
-            <li>Predict the product category.</li>
-            <li>Load the corresponding PatchCore model.</li>
-            <li>Calculate the anomaly score and anomaly map.</li>
-            <li>Display the GOOD or DEFECTIVE inspection result.</li>
-        </ol>
+    <h3>Model Design</h3>
+    <div class="method-grid">
+        <div class="method-card">
+            <h4>ResNet-18: Product Classification</h4>
+            <p>ResNet-18 is trained using normal training images to recognize the product category. Its role is to route an input image to the appropriate category-specific anomaly detector; it is not trained to classify defects.</p>
+        </div>
+        <div class="method-card">
+            <h4>PatchCore: Anomaly Detection</h4>
+            <p>PatchCore learns representative feature patterns from normal images and stores them in a memory bank. During inspection, it extracts patch-level features from the test image and compares them with the stored normal features using nearest-neighbor distances. Larger deviations can indicate anomalous regions.</p>
+        </div>
+    </div>
 
-        <p><b>Models:</b> ResNet-18 classifier and PatchCore.</p>
+    <h3>Training and Inference</h3>
+    <ol>
+        <li><strong>Prepare the dataset:</strong> organize the MVTec AD images by product category and use normal training images to learn the category and normal appearance patterns.</li>
+        <li><strong>Train the classifier:</strong> train ResNet-18 to predict one of the 15 product categories from normal training images.</li>
+        <li><strong>Build anomaly detectors:</strong> train a separate PatchCore model for each product category using that category's normal training images.</li>
+        <li><strong>Inspect a new image:</strong> perform the image-quality check, predict the product category, and run the corresponding PatchCore model.</li>
+        <li><strong>Present the result:</strong> display the inspection decision, anomaly score, and anomaly localization map for review.</li>
+    </ol>
+
+    <h3>Implementation Tools</h3>
+    <div class="tool-tags">
+        <span>Python</span>
+        <span>PyTorch</span>
+        <span>Anomalib 2.7.1</span>
+        <span>ResNet-18</span>
+        <span>PatchCore</span>
+        <span>Streamlit</span>
+    </div>
+
+    <div class="dataset-note">
+        <strong>Methodology note:</strong> The classifier and PatchCore have different responsibilities. ResNet-18 identifies the product category; PatchCore detects deviations from normal appearance within that category. The system's ability to handle changes in rotation, lighting, or image quality must be assessed through experiments rather than assumed.
     </div>
 </section>
 
